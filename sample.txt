@@ -1,0 +1,5 @@
+The quick brown fox jumps over the lazy dog.
+The dog barks, and the fox runs away!
+
+Is the fox really quick? Yes -- the fox is quick; it's well-known.
+THE END
