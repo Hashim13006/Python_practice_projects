@@ -10,10 +10,17 @@ def normalize(msg: str) -> list[str]:
     if not isinstance(msg, str):
         raise TypeError(f"msg must be a string, got {type(msg).__name__}")
     return msg.lower().translate(_TABLE).split()
-    
+
 def count(normalized_msg: list[str]) -> dict[str, int]:
     if not isinstance(normalized_msg, list):
         raise TypeError("Expected a list of strings")
     return dict(Counter(normalized_msg))
+
+def top_words(counts: dict[str, int], n: int = 5) -> list[tuple[str, int]]:
+    if n <= 0:
+        raise ValueError("n must be positive")
+    ranked = sorted(counts.items(), key=lambda item: (-item[1], item[0]))
+    return ranked[:n]
+
 
 
