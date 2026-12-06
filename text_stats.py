@@ -21,6 +21,10 @@ def top_words(counts: dict[str, int], n: int = 5) -> list[tuple[str, int]]:
         raise ValueError("n must be positive")
     ranked = sorted(counts.items(), key=lambda item: (-item[1], item[0]))
     return ranked[:n]
-
+    
+def avg_word_length(words: list[str]) -> float:
+    if not words:
+        return 0.0
+    return sum(len(word) for word in words) / len(words)
 
 
