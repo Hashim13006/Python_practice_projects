@@ -12,4 +12,13 @@ def grade_for_score(score:int)->str:
     else:
         grade="F"
     return grade
+def average_score(scores:dict)->float:
+    Sum=0
+    if scores!={}:
+        for k,v in scores.items():
+            Sum+=v
+        avg=Sum/(len(scores))
+    else:
+        avg=0.0
+    return avg
 
