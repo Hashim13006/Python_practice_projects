@@ -21,4 +21,17 @@ def average_score(scores:dict)->float:
     else:
         avg=0.0
     return avg
+def parseline(line:str)->tuple[str:int]:
+    score=line.split(",")
+    if len(score)>2 or len(score)==0:
+        raise ValueError
+    elif len(score)==1:
+        raise ValueError
+    else:
+        name=score[0]
+        Score=int(score[1])
+        l=[name,Score]
+        scores=tuple(l)
+        return scores
+
 
