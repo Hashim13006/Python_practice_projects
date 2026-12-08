@@ -21,17 +21,29 @@ def average_score(scores:dict)->float:
     else:
         avg=0.0
     return avg
-def parseline(line:str)->tuple[str:int]:
-    score=line.split(",")
-    if len(score)>2 or len(score)==0:
-        raise ValueError
-    elif len(score)==1:
-        raise ValueError
-    else:
-        name=score[0]
-        Score=int(score[1])
-        l=[name,Score]
-        scores=tuple(l)
-        return scores
+from pathlib import Path
+
+def parseline(line: str) -> tuple[str, int]:
+    score = line.split(",")
+
+    if len(score) != 2:
+        raise ValueError("Invalid line format")
+
+    name = score[0]
+    Score = int(score[1])
+
+    return (name, Score)
 
 
+def load_scores(path: Path) -> dict[str, int]:
+    path = Path(path)
+    content = path.read_text()
+    splitting = content.splitlines()
+
+    scores = {}
+
+    for line_number, line in enumerate(splitting, start=1):
+        name, score = parseline(line)
+        scores[name] = score
+
+    return scores
