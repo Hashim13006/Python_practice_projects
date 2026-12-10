@@ -49,6 +49,3 @@ def load_scores(path: Path) -> dict[str, int]:
 def highest(scores):
     high=max(scores.items(),key=lambda item:item[1])
     return high
-def lowest(scores):
-    low=min(scores.items(),key=lambda item:item[1])
-    return low
