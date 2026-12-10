@@ -1,5 +1,5 @@
-from pathlib import Path
 
+from pathlib import Path
 def grade_for_score(score:int)->str:
     if score>=90:
         grade="A"
@@ -21,7 +21,6 @@ def average_score(scores:dict)->float:
     else:
         avg=0.0
     return avg
-from pathlib import Path
 
 def parseline(line: str) -> tuple[str, int]:
     score = line.split(",")
@@ -46,4 +45,10 @@ def load_scores(path: Path) -> dict[str, int]:
         name, score = parseline(line)
         scores[name] = score
 
-    return scores
+    return scores 
+def highest(scores):
+    high=max(scores.items(),key=lambda item:item[1])
+    return high
+def lowest(scores):
+    low=min(scores.items(),key=lambda item:item[1])
+    return low
